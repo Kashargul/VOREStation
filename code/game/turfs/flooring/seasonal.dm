@@ -165,8 +165,7 @@ GLOBAL_VAR(world_time_day)
 	. = ..()
 
 	if(GLOB.world_time_season == "winter" && prob(snow_chance))
-		chill()
-		return
+		return INITIALIZE_HINT_LATELOAD
 
 	if(tree_chance && prob(tree_chance) && !check_density())
 		var/tree_type = pickweight(tree_types)
@@ -176,6 +175,9 @@ GLOBAL_VAR(world_time_day)
 		var/animal_type = pickweight(animal_types)
 		new animal_type(src)
 
+/turf/simulated/floor/outdoors/grass/seasonal/LateInitialize()
+	. = ..()
+	chill()
 
 /turf/simulated/floor/outdoors/grass/seasonal/proc/update_desc()
 
@@ -266,11 +268,19 @@ GLOBAL_VAR(world_time_day)
 	switch(GLOB.world_time_season)
 		if("winter")
 			if(prob(99))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				return INITIALIZE_HINT_LATELOAD
+
+/turf/simulated/floor/water/seasonal/LateInitialize()
+	. = ..()
+	ChangeTurf(/turf/simulated/floor/outdoors/ice)
 
 /turf/simulated/floor/water/deep/seasonal/Initialize(mapload)
 	. = ..()
 	switch(GLOB.world_time_season)
 		if("winter")
 			if(prob(75))
-				ChangeTurf(/turf/simulated/floor/outdoors/ice)
+				return INITIALIZE_HINT_LATELOAD
+
+/turf/simulated/floor/water/deep/seasonal/LateInitialize()
+	. = ..()
+	ChangeTurf(/turf/simulated/floor/outdoors/ice)
