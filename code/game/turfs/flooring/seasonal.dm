@@ -164,6 +164,10 @@ GLOBAL_VAR(world_time_day)
 
 	. = ..()
 
+	if(GLOB.world_time_season == "winter" && prob(snow_chance))
+		chill()
+		return
+
 	if(tree_chance && prob(tree_chance) && !check_density())
 		var/tree_type = pickweight(tree_types)
 		new tree_type(src)
@@ -172,8 +176,6 @@ GLOBAL_VAR(world_time_day)
 		var/animal_type = pickweight(animal_types)
 		new animal_type(src)
 
-	if(GLOB.world_time_season == "winter" && prob(snow_chance))
-		chill()
 
 /turf/simulated/floor/outdoors/grass/seasonal/proc/update_desc()
 
